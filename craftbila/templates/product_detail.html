@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ product.name }}</title>
+</head>
+<body>
+
+<a href="/">⬅ Back to Home</a>
+
+<h1>{{ product.name }}</h1>
+
+{% if product.image %}
+  <img src="{{ product.image.url }}" width="300">
+{% endif %}
+
+<p>{{ product.description }}</p>
+<h3>₹ {{ product.price }}</h3>
+<a href="{% url 'add_to_cart' product.id %}"
+   style="padding:12px 22px;background:#ff4d6d;
+          color:white;border-radius:25px;
+          text-decoration:none;font-weight:bold;">
+   🛒 Add to Cart
+</a>
+
+
+
+<a href="{% url 'checkout' product.id %}">Place Order</a>
+
+</body>
+</html>

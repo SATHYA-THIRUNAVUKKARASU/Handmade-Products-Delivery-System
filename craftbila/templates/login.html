@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <style>
+        body{
+            margin:0;
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            font-family:Arial;
+            background:url("https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d") no-repeat center;
+            background-size:cover;
+        }
+        .box{
+            width:320px;
+            padding:30px;
+            background:rgba(0,0,0,0.6);
+            border-radius:12px;
+            color:white;
+        }
+        h2{ text-align:center; }
+        input{
+            width:100%;
+            padding:10px;
+            margin:10px 0;
+            border:none;
+            border-radius:6px;
+        }
+        button{
+            width:100%;
+            padding:10px;
+            background:#2f80ff;
+            color:white;
+            border:none;
+            border-radius:6px;
+            font-weight:bold;
+        }
+        a{ color:#aaa; font-size:13px; text-decoration:none; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>SIGN IN</h2>
+        <form method="post">
+            {% csrf_token %}
+            <input type="text" name="username" placeholder="Username">
+            <input type="password" name="password" placeholder="Password">
+            <button type="submit">SIGN IN</button>
+        </form>
+        <p style="text-align:center;margin-top:10px;">
+            <a href="{% url 'register' %}">Create Account</a>
+        </p>
+    </div>
+</body>
+</html>

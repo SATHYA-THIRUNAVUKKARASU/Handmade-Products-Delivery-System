@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Order Bill - Craftbila</title>
+<style>
+body{
+    margin:0;
+    font-family:"Segoe UI", Arial;
+    background:linear-gradient(135deg,#fff0f4,#ffffff);
+}
+
+.wrapper{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.bill-card{
+    width:500px;
+    background:white;
+    border-radius:22px;
+    padding:30px 35px;
+    box-shadow:0 25px 60px rgba(0,0,0,0.15);
+}
+
+.logo{
+    text-align:center;
+    font-size:34px;
+    font-weight:bold;
+    color:#ff4d6d;
+    letter-spacing:2px;
+}
+
+.tagline{
+    text-align:center;
+    color:#777;
+    margin-bottom:25px;
+}
+
+.section{
+    margin-bottom:20px;
+}
+
+.section h4{
+    margin:0 0 10px 0;
+    color:#333;
+    border-bottom:1px dashed #ddd;
+    padding-bottom:5px;
+}
+
+.row{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:6px;
+    font-size:14px;
+}
+
+.total{
+    background:#fff0f4;
+    padding:12px;
+    border-radius:12px;
+    margin-top:15px;
+    font-size:16px;
+    display:flex;
+    justify-content:space-between;
+}
+
+.total span{
+    color:#ff4d6d;
+    font-weight:bold;
+}
+
+.footer{
+    text-align:center;
+    margin-top:25px;
+    color:#666;
+    font-size:13px;
+}
+
+.btns{
+    display:flex;
+    gap:10px;
+    margin-top:20px;
+}
+
+.btn{
+    flex:1;
+    padding:10px;
+    border-radius:20px;
+    border:none;
+    cursor:pointer;
+    font-size:14px;
+}
+
+.home-btn{
+    background:#eee;
+}
+
+.download-btn{
+    background:linear-gradient(90deg,#ff4d6d,#ff7a8a);
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+    <div class="bill-card">
+
+        <!-- SHOP LOGO -->
+        <div class="logo">CRAFTBILA</div>
+        <div class="tagline">Handmade with Love 💖</div>
+
+        <div class="section">
+            <h4>Customer Details</h4>
+            <div class="row"><span>Name</span><span>{{ name }}</span></div>
+            <div class="row"><span>Phone</span><span>{{ phone }}</span></div>
+            <div class="row"><span>Address</span><span>{{ address }}</span></div>
+        </div>
+
+        <div class="section">
+            <h4>Product Details</h4>
+            <div class="row"><span>Product</span><span>{{ product.name }}</span></div>
+            <div class="row"><span>Price</span><span>₹ {{ product.price }}</span></div>
+        </div>
+
+        <div class="total">
+            <div>Total Amount</div>
+            <span>₹ {{ product.price }}</span>
+        </div>
+
+        <div class="btns">
+    <a href="/" style="flex:1;">
+        <button class="btn home-btn">Back to Home</button>
+    </a>
+
+    <a href="{% url 'download_bill' order.id %}" style="flex:1;">
+        <button class="btn download-btn">Download Bill</button>
+    </a>
+</div>
+
+
+        <div class="footer">
+            Thank you for shopping with <b>Craftbila</b> 🌸  
+            <br>Support local handmade artists
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

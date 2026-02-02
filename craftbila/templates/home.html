@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Craftbila</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body{
+    margin:0;
+    font-family: "Poppins", "Segoe UI", Arial;
+    background:#faf7f3;
+    color:#333;
+}
+
+/* TOP BAR */
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 40px;
+    background:linear-gradient(90deg,#6b3e26,#c97b4a);
+    color:white;
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+.topbar h2{
+    margin:0;
+    letter-spacing:2px;
+}
+.topbar a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+    font-weight:600;
+}
+
+/* HERO */
+.hero{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:80px 70px;
+    background:
+      linear-gradient(rgba(0,0,0,0.35),rgba(0,0,0,0.35)),
+      url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80");
+    background-size:cover;
+    background-position:center;
+    color:white;
+}
+.hero-text{
+    max-width:55%;
+}
+.hero-text h1{
+    font-size:64px;
+    margin:0;
+    letter-spacing:3px;
+}
+.hero-text p{
+    font-size:26px;
+    margin:10px 0;
+}
+.hero-text .slogan{
+    font-style:italic;
+    color:#ffd9b3;
+    margin:20px 0 35px;
+}
+.hero-text a{
+    padding:15px 38px;
+    background:linear-gradient(90deg,#ffb347,#ffcc33);
+    color:#3b220f;
+    border-radius:40px;
+    text-decoration:none;
+    font-weight:bold;
+    box-shadow:0 8px 25px rgba(0,0,0,0.4);
+}
+.hero-right{
+    width:380px;
+    height:280px;
+    border-radius:25px;
+    background:
+      url("https://images.unsplash.com/photo-1504198458649-3128b932f49b?auto=format&fit=crop&w=900&q=80");
+    background-size:cover;
+    background-position:center;
+    box-shadow:0 25px 60px rgba(0,0,0,0.6);
+}
+
+/* FEATURES */
+.features{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:30px;
+    padding:70px;
+    background:#fff;
+}
+.feature{
+    background:#fffaf3;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+.feature:hover{
+    transform:translateY(-10px);
+    box-shadow:0 20px 45px rgba(0,0,0,0.2);
+}
+.feature i{
+    font-size:42px;
+    color:#c97b4a;
+}
+.feature h4{
+    margin:15px 0 8px;
+}
+.feature p{
+    color:#666;
+    font-size:14px;
+}
+
+/* PRODUCTS */
+.products{
+    padding:70px;
+    background:#faf7f3;
+}
+.products h2{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:36px;
+}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+}
+.card{
+    background:white;
+    border-radius:16px;
+    padding:15px;
+    text-align:center;
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+.card:hover{
+    transform:translateY(-8px);
+}
+.card img{
+    width:100%;
+    height:170px;
+    object-fit:cover;
+    border-radius:12px;
+}
+.card h4{
+    margin:12px 0 5px;
+}
+.card a{
+    display:inline-block;
+    margin-top:8px;
+    color:#c97b4a;
+    font-weight:bold;
+    text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+    <h2>Craftbila</h2>
+    <div>
+        {% if user.is_authenticated %}
+            <a href="{% url 'logout' %}">Logout</a>
+            <a href="{% url 'cart' %}">Cart</a>
+            <a href="{% url 'my_orders' %}">My Orders</a>
+            
+
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register' %}">Register</a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="hero">
+    <div class="hero-text">
+        <h1>Craftbila</h1>
+        <p>India’s Handmade Marketplace</p>
+        <div class="slogan">
+            “Every piece is crafted by hand.  
+            Every purchase keeps a tradition alive.”
+        </div>
+        <a href="{% url 'product_list' %}">Explore Handmade</a>
+    </div>
+    <div class="hero-right"></div>
+</div>
+
+<div class="features">
+    <div class="feature">
+        <i class="fa-solid fa-hand-sparkles"></i>
+        <h4>100% Handmade</h4>
+        <p>Only authentic artisan products.</p>
+    </div>
+    <div class="feature">
+        <i class="fa-solid fa-tree"></i>
+        <h4>Eco Friendly</h4>
+        <p>Natural & sustainable materials.</p>
+    </div>
+    <div class="feature">
+        <i class="fa-solid fa-truck-fast"></i>
+        <h4>Fast Delivery</h4>
+        <p>Across India, safely packed.</p>
+    </div>
+    <div class="feature">
+        <i class="fa-solid fa-heart"></i>
+        <h4>Support Artisans</h4>
+        <p>Your order empowers creators.</p>
+    </div>
+</div>
+
+<div class="products">
+    <h2>Trending Handmade Products</h2>
+    <div class="grid">
+        {% for product in products %}
+        <div class="card">
+            {% if product.image %}
+                <img src="{{ product.image.url }}">
+            {% endif %}
+            <h4>{{ product.name }}</h4>
+            <p>₹ {{ product.price }}</p>
+            <a href="{% url 'product_detail' product.id %}">View</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+</body>
+</html>
